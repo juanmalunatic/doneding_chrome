@@ -5,6 +5,8 @@
 // it plays a ding and tells background.js to show a notification.
 
 (function () {
+  const runtimeApi = typeof browser !== "undefined" ? browser : chrome;
+
   // Some UI labels that commonly exist on ChatGPT during generation.
   // If these change, update these selectors.
   const GENERATING_BUTTON_SELECTORS = [
@@ -83,7 +85,14 @@
         // Only alert when you are not viewing this page
         if (document.hidden) {
           ding();
-          browser.runtime.sendMessage({ type: "CHATGPT_DONE" }).catch(() => {});
+          try {
+            const result = runtimeApi.runtime.sendMessage({ type: "CHATGPT_DONE" });
+            if (result && typeof result.catch === "function") {
+              result.catch(() => {});
+            }
+          } catch {
+            // ignore
+          }
         }
       }
     }

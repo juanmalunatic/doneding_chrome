@@ -1,6 +1,8 @@
 // background.js (MV3 service worker)
 
-browser.runtime.onMessage.addListener(async (msg, sender) => {
+const runtimeApi = typeof browser !== "undefined" ? browser : chrome;
+
+runtimeApi.runtime.onMessage.addListener(async (msg, sender) => {
   if (!msg || msg.type !== "CHATGPT_DONE") return;
 
   const tabId = sender?.tab?.id;
@@ -8,12 +10,12 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
 
   // If that tab is currently active, skip the notification.
   // If it's not active, notify.
-  const activeTabs = await browser.tabs.query({ active: true, currentWindow: true });
+  const activeTabs = await runtimeApi.tabs.query({ active: true, currentWindow: true });
   const activeTabId = activeTabs?.[0]?.id;
 
   if (activeTabId === tabId) return;
 
-  await browser.notifications.create({
+  await runtimeApi.notifications.create({
     type: "basic",
     iconUrl: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">
