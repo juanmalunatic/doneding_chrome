@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Done Ding GPT - ChatGPT Notifier",
+  "version": "1.0.1",
+  "description": "Dings and alerts when ChatGPT finishes generating while you're on another tab.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "donedinggpt-chatgpt-notifier@link",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "collects_personal_data": false,
+        "collects_usage_data": false
+      }
+    }
+  },
+  "permissions": [
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
